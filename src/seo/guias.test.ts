@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MODELOS } from '../domain/templates'
+import { calculadoraPorSlug } from './calculadoras'
 import { caminhoGuia, GUIAS, guiaPorCaminho, linkContaDoGuia, linkGeradorDoGuia } from './guias'
 import { CAMINHO_GERADOR, headDaPagina, PAGINAS_SEO, sitemapXml } from './paginas'
 
@@ -81,5 +82,25 @@ describe('guias de preço e de como fazer', () => {
   it('acha o guia pelo endereço, com ou sem barra no fim', () => {
     expect(guiaPorCaminho('/quanto-cobrar/pintura-por-m2/')?.slug).toBe('pintura-por-m2')
     expect(guiaPorCaminho('/como-fazer/pintura-por-m2')).toBeUndefined()
+  })
+})
+
+describe('calculadora do valor da hora reforçada para a busca de autônomo e MEI', () => {
+  it('título, descrição e FAQ do rascunho, sem preço inventado', () => {
+    const c = calculadoraPorSlug('valor-da-hora')!
+    expect(c.titulo).toBe('Quanto cobrar por hora como autônomo ou MEI')
+    expect(c.descricao.length).toBeLessThanOrEqual(155)
+    expect(c.descricao).toMatch(/DAS do MEI/)
+    expect(c.perguntas.some(([p]) => /MEI/.test(p))).toBe(true)
+    expect(JSON.stringify(c)).not.toMatch(/R\$\s*\d|[—–]/)
+  })
+
+  it('leva aos guias de preço e ao gerador com a profissão e o utm do SEO', () => {
+    const c = calculadoraPorSlug('valor-da-hora')!
+    const caminhos = PAGINAS_SEO.map((p) => p.caminho)
+    const links = (c.relacionados ?? []).map(([, l]) => l)
+    for (const l of links.filter((l) => !l.includes('?'))) expect(caminhos).toContain(l)
+    expect(links).toContain(`${CAMINHO_GERADOR}?profissao=outro&utm_source=site&utm_medium=seo&utm_campaign=valor-da-hora`)
+    expect(links.filter((l) => l.startsWith('/quanto-cobrar/')).length).toBeGreaterThanOrEqual(3)
   })
 })

@@ -96,6 +96,21 @@ export function CalculadoraPagina() {
           </div>
         </section>
 
+        {conteudo.relacionados && (
+          <section className="mx-auto max-w-6xl px-5 pb-10">
+            <h2 className="text-xl font-bold">Use o seu valor no orçamento</h2>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {conteudo.relacionados.map(([texto, caminho]) => (
+                <li key={caminho}>
+                  <Link to={caminho} className="chip">
+                    {texto}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="mx-auto max-w-6xl px-5 pb-20">
           <h2 className="text-xl font-bold">Outras calculadoras</h2>
           <ul className="mt-4 flex flex-wrap gap-2">
