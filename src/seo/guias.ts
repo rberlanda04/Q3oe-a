@@ -151,6 +151,181 @@ export const GUIAS: ConteudoGuia[] = [
       ['Gerador de orçamento', CAMINHO_GERADOR_SEM_CADASTRO],
     ],
   },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'eletricista-por-ponto',
+    titulo: 'Quanto cobrar por ponto elétrico: como montar sua tabela',
+    h1: 'Quanto cobrar por ponto elétrico',
+    descricao:
+      'Monte a sua tabela de preços de eletricista: ponto de tomada, chuveiro, disjuntor e quadro. Calcule pelo valor da sua hora e envie o orçamento.',
+    resposta:
+      'Para cada serviço, estime o tempo que você leva e multiplique pelo valor da sua hora. Some o material, se for seu. Anote o resultado: essa é a sua tabela por ponto, pronta para repetir em todo orçamento.',
+    passos: [
+      {
+        titulo: '1. Descubra o valor da sua hora',
+        texto:
+          'A hora precisa pagar a renda que você quer, os gastos do trabalho (carro, ferramentas, celular, MEI) e o tempo que não é pago, como visita e compra de material. A calculadora do valor da hora faz essa conta.',
+      },
+      {
+        titulo: '2. Liste os serviços que você mais faz',
+        texto:
+          'Troca de tomada ou interruptor, ponto novo de tomada, ponto de luz, instalação de chuveiro, troca de disjuntor, quadro de distribuição, luminária e ventilador de teto. Cada um vira uma linha da tabela.',
+      },
+      {
+        titulo: '3. Anote o tempo real de cada um',
+        texto:
+          'Conte do momento em que chega até deixar tudo limpo e testado. Ponto novo leva mais que troca: tem rasgo na parede, eletroduto, fiação e acabamento. Se não sabe, cronometre os próximos serviços.',
+      },
+      {
+        titulo: '4. Preço do ponto = horas × valor da hora',
+        texto:
+          'Exemplo de conta: se um ponto novo leva 1,5 hora, o preço da mão de obra é 1,5 × o valor da sua hora. Faça a mesma conta para cada linha. Arredonde para um número fácil de lembrar.',
+      },
+      {
+        titulo: '5. Defina um valor mínimo e a visita',
+        texto:
+          'Trocar uma tomada leva pouco tempo, mas o deslocamento é o mesmo. Tenha um valor mínimo por chamado, que cubra ir e voltar. Diga antes se a visita para orçamento é cobrada ou abatida no serviço.',
+      },
+      {
+        titulo: '6. Material e imprevistos à parte',
+        texto:
+          'Fio, disjuntor, tomada, eletroduto e caixa entram como material, com quantidade. Se abrir a parede e achar fiação velha ou fora da norma, avise o cliente e faça um item novo antes de seguir.',
+      },
+    ],
+    itens: [
+      'Cada serviço numa linha: ponto novo, troca, chuveiro, disjuntor, quadro',
+      'Quantidade de pontos e preço por ponto',
+      'Material com quantidade (ou "material por conta do cliente")',
+      'Valor mínimo ou taxa de visita, se houver',
+      'Prazo, forma de pagamento, validade e garantia do serviço',
+    ],
+    profissao: 'eletricista',
+    perguntas: [
+      ['Como montar uma tabela de preços de eletricista?', 'Liste os serviços que você mais faz, anote quanto tempo leva cada um e multiplique pelo valor da sua hora. O material fica separado. Revise a tabela quando os seus gastos mudarem.'],
+      ['Quanto cobrar por ponto de tomada?', 'Depende do seu valor da hora e do tempo que o ponto leva. Ponto novo, com rasgo e fiação, leva mais que a troca de uma tomada. Faça a conta com o seu tempo real.'],
+      ['Troca de tomada e ponto novo têm o mesmo preço?', 'Não. Na troca você só tira e põe a peça. No ponto novo tem rasgo na parede, eletroduto, fiação e acabamento. Coloque linhas separadas no orçamento.'],
+      ['Devo cobrar a visita?', 'É uma escolha sua, mas combine antes. Muitos cobram a visita e abatem o valor se o cliente fechar o serviço. Escreva isso no orçamento.'],
+      ['Existe tabela oficial de preços de eletricista?', 'Não há tabela obrigatória. O preço muda com a região, o tipo de serviço e quem fornece o material. A sua tabela deve sair do seu custo e do seu tempo.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para eletricista', '/modelo-de-orcamento/eletricista'],
+      ['Como fazer orçamento de serviço', '/como-fazer/orcamento-de-servico'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'marido-de-aluguel',
+    titulo: 'Quanto cobrar como marido de aluguel: hora, visita e serviço',
+    h1: 'Quanto cobrar como marido de aluguel',
+    descricao:
+      'Hora, visita ou preço fechado? Veja como o marido de aluguel calcula o valor de cada serviço, cobra o deslocamento e manda o orçamento pelo WhatsApp.',
+    resposta:
+      'Comece pelo valor da sua hora. Para serviço pequeno, cobre um mínimo que pague o deslocamento. Para o resto, estime as horas e feche um preço por serviço: o cliente entende melhor e você não perde com a demora.',
+    passos: [
+      {
+        titulo: '1. Calcule o valor da sua hora',
+        texto:
+          'Some a renda que você quer e os gastos do mês: transporte, ferramentas, celular, MEI. Divida pelas horas que você realmente cobra, sem o tempo de trânsito e de compra. A calculadora do valor da hora faz isso.',
+      },
+      {
+        titulo: '2. Escolha como cobrar cada tipo de serviço',
+        texto:
+          'Por hora: quando não dá para prever, como "vários reparos na casa". Preço fechado: quando o serviço é conhecido, como instalar suporte de TV ou trocar torneira. Diária: quando o cliente junta muita coisa num dia só.',
+      },
+      {
+        titulo: '3. Tenha um valor mínimo',
+        texto:
+          'Pendurar um quadro leva minutos, mas ir e voltar leva o mesmo tempo de sempre. O valor mínimo cobre o deslocamento e a primeira parte do serviço. Diga isso no primeiro contato.',
+      },
+      {
+        titulo: '4. Combine a visita antes',
+        texto:
+          'Se precisa ver o local para orçar, diga se a visita é cobrada e se o valor é abatido quando o cliente fecha. Assim ninguém se surpreende.',
+      },
+      {
+        titulo: '5. Preço fechado = horas estimadas × valor da hora',
+        texto:
+          'Exemplo de conta: se instalar um varal leva 1 hora e você ainda gasta meia hora de trânsito, cobre 1,5 hora. Some material e peças à parte. Anote o resultado e use de novo no próximo cliente.',
+      },
+    ],
+    itens: [
+      'Lista dos serviços, um por linha (ex.: instalar suporte de TV, trocar sifão)',
+      'Preço por serviço, ou horas estimadas e valor da hora',
+      'Valor mínimo ou taxa de visita, se houver',
+      'Material e peças (ou "por conta do cliente")',
+      'Prazo, forma de pagamento, validade e garantia',
+    ],
+    profissao: 'marido-de-aluguel',
+    perguntas: [
+      ['Quanto cobrar por hora como marido de aluguel?', 'Use a sua conta: renda que você quer mais os gastos do trabalho, dividido pelas horas que você cobra de verdade. A calculadora do valor da hora faz isso em um minuto.'],
+      ['É melhor cobrar por hora ou por serviço?', 'Por serviço o cliente entende melhor e aprova mais rápido. Por hora é melhor quando não dá para prever o tempo. Nos dois casos, a base é o valor da sua hora.'],
+      ['Como cobrar serviço muito pequeno?', 'Com um valor mínimo por chamado, que pague o deslocamento. Avise antes. Se o cliente juntar vários serviços pequenos, todos entram na mesma visita.'],
+      ['Cobro o deslocamento à parte?', 'Pode cobrar à parte ou embutir no valor mínimo. O que importa é não trabalhar de graça no trânsito. Para lugares longe, some uma taxa e escreva no orçamento.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para marido de aluguel', '/modelo-de-orcamento/marido-de-aluguel'],
+      ['Como fazer orçamento de serviço', '/como-fazer/orcamento-de-servico'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'pedreiro-diaria-ou-m2',
+    titulo: 'Diária ou m²: quanto cobrar como pedreiro',
+    h1: 'Diária ou m²: quanto cobrar como pedreiro',
+    descricao:
+      'Compare cobrar por diária e por m² no reboco, contrapiso e alvenaria: a conta com a sua produtividade e o orçamento pronto para o cliente.',
+    resposta:
+      'As duas formas saem da mesma conta: a sua diária dividida pelos m² que você faz num dia dá o seu preço por m². Use m² quando dá para medir e diária quando o serviço é picado ou imprevisível.',
+    passos: [
+      {
+        titulo: '1. Defina a sua diária',
+        texto:
+          'A diária precisa pagar a renda que você quer, os gastos do trabalho e os dias parados por chuva ou falta de obra. A calculadora do valor da hora mostra a diária a partir desses números.',
+      },
+      {
+        titulo: '2. Anote quantos m² você faz por dia',
+        texto:
+          'Cada serviço tem a sua produtividade: reboco, contrapiso, alvenaria de bloco, assentamento de piso. Use a sua média real, com preparo e limpeza. Se trabalha com ajudante, conte a produção da dupla e a diária dele.',
+      },
+      {
+        titulo: '3. Preço por m² = diária ÷ m² por dia',
+        texto:
+          'Exemplo de conta: se num dia você reboca 20 m², o m² de reboco é a sua diária dividida por 20. Faça a mesma conta para cada tipo de serviço. Parede alta, recorte e andaime baixam a produção: cobre mais nesses casos.',
+      },
+      {
+        titulo: '4. Quando cobrar por diária',
+        texto:
+          'Reparos pequenos, demolição, ajuste em obra que outro começou e serviço que não dá para medir. Diga quantas horas tem a diária, o que acontece se chover e quem paga o material.',
+      },
+      {
+        titulo: '5. Quando cobrar por m²',
+        texto:
+          'Reboco, contrapiso, alvenaria e piso, quando dá para medir antes. O cliente compara orçamentos com mais facilidade e você ganha mais se for rápido. Meça junto com o cliente e escreva a área no orçamento.',
+      },
+    ],
+    itens: [
+      'Serviço por linha, com a área em m² (reboco, contrapiso, alvenaria)',
+      'Preço por m² ou número de diárias',
+      'Ajudante, se houver, e quem paga a diária dele',
+      'Material com quantidade (ou "material por conta do cliente")',
+      'Prazo em dias, forma de pagamento, validade e garantia',
+    ],
+    profissao: 'pedreiro',
+    perguntas: [
+      ['É melhor cobrar por diária ou por m²?', 'Por m² quando dá para medir: reboco, contrapiso, alvenaria e piso. Por diária quando o serviço é picado ou imprevisível. A base é a mesma: a sua diária.'],
+      ['Como calcular o preço do m² de reboco?', 'Divida a sua diária pelos m² de reboco que você faz num dia. Se o material for seu, some o custo dele por m². Parede alta e muito recorte pedem um preço maior.'],
+      ['O preço do m² inclui material?', 'Só se você fornecer. O mais claro é separar no orçamento: mão de obra por m² de um lado e material do outro, ou a frase "material por conta do cliente".'],
+      ['Como cobrar o ajudante?', 'Some a diária do ajudante à sua e divida pela produção da dupla. Assim o m² já paga os dois. Escreva no orçamento se o ajudante está incluso.'],
+      ['Existe tabela oficial de preço de pedreiro?', 'Não há tabela obrigatória. O preço muda com a região, o tipo de serviço e quem fornece o material. Calcule pela sua diária e pela sua produtividade.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora e por diária', '/calculadora/valor-da-hora'],
+      ['Calculadora de piso e argamassa', '/calculadora/piso'],
+      ['Modelo de orçamento para pedreiro', '/modelo-de-orcamento/pedreiro'],
+    ],
+  },
 ]
 
 export const caminhoGuia = (g: ConteudoGuia) => `/${g.tipo}/${g.slug}`

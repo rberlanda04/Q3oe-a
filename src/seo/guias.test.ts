@@ -6,8 +6,14 @@ import { CAMINHO_GERADOR, headDaPagina, PAGINAS_SEO, sitemapXml } from './pagina
 vi.mock('../lib/firebase', () => ({ db: {} }))
 
 describe('guias de preço e de como fazer', () => {
-  it('publica pintura por m² e orçamento de serviço nos endereços do rascunho', () => {
-    expect(GUIAS.map(caminhoGuia)).toEqual(['/quanto-cobrar/pintura-por-m2', '/como-fazer/orcamento-de-servico'])
+  it('publica os guias nos endereços do rascunho', () => {
+    expect(GUIAS.map(caminhoGuia)).toEqual([
+      '/quanto-cobrar/pintura-por-m2',
+      '/como-fazer/orcamento-de-servico',
+      '/quanto-cobrar/eletricista-por-ponto',
+      '/quanto-cobrar/marido-de-aluguel',
+      '/quanto-cobrar/pedreiro-diaria-ou-m2',
+    ])
     const sitemap = sitemapXml('2026-11-25')
     for (const g of GUIAS) {
       const pagina = PAGINAS_SEO.find((p) => p.caminho === caminhoGuia(g))!
@@ -27,6 +33,17 @@ describe('guias de preço e de como fazer', () => {
     for (const g of GUIAS) {
       const texto = JSON.stringify(g)
       expect(texto, g.slug).not.toMatch(/R\$\s*\d/)
+      expect(texto, g.slug).not.toMatch(/[—–]/)
+    }
+  })
+
+  it('cada guia leva a uma profissão que existe e a páginas que existem', () => {
+    const ids = MODELOS.map((m) => m.id)
+    const caminhos = PAGINAS_SEO.map((p) => p.caminho)
+    for (const g of GUIAS) {
+      if (g.profissao) expect(ids, g.slug).toContain(g.profissao)
+      for (const [, caminho] of g.relacionados) expect(caminhos, `${g.slug} → ${caminho}`).toContain(caminho)
+      expect(new Set(g.relacionados.map(([, c]) => c)).size, g.slug).toBe(g.relacionados.length)
     }
   })
 
