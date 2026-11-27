@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom'
 import { calcularPrecoM2 } from '../../domain/calculadoras'
 import { formatarBRL } from '../../domain/money'
 import { modeloPorId } from '../../domain/templates'
-import { guiaPorCaminho, linkGeradorDoGuia, type ConteudoGuia } from '../../seo/guias'
+import { guiaPorCaminho, linkContaDoGuia, linkGeradorDoGuia, type ConteudoGuia } from '../../seo/guias'
 import { IconeSeta } from '../../ui/Icones'
 import { Migalhas } from './Modelos'
 import { CabecalhoSite, RodapeSite, useTitulo } from './Moldura'
@@ -86,6 +86,16 @@ export function GuiaPagina() {
 
 /** Botão para o gerador com a profissão do guia, ou a escolha da profissão quando o guia vale para qualquer serviço. */
 function Chamada({ guia }: { guia: ConteudoGuia }) {
+  if (guia.conta) {
+    return (
+      <div className="mt-6">
+        <Link to={linkContaDoGuia(guia)} className="btn-primary">
+          Criar conta grátis <IconeSeta tamanho={18} />
+        </Link>
+        <p className="mt-3 text-sm text-grafite-600">Na conta grátis você faz orçamento, recibo com valor por extenso e termo de garantia.</p>
+      </div>
+    )
+  }
   if (guia.profissao) {
     return (
       <Link to={linkGeradorDoGuia(guia, guia.profissao)} className="btn-primary mt-6">

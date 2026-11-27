@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MODELOS } from '../domain/templates'
-import { caminhoGuia, GUIAS, guiaPorCaminho, linkGeradorDoGuia } from './guias'
+import { caminhoGuia, GUIAS, guiaPorCaminho, linkContaDoGuia, linkGeradorDoGuia } from './guias'
 import { CAMINHO_GERADOR, headDaPagina, PAGINAS_SEO, sitemapXml } from './paginas'
 
 vi.mock('../lib/firebase', () => ({ db: {} }))
@@ -13,6 +13,10 @@ describe('guias de preço e de como fazer', () => {
       '/quanto-cobrar/eletricista-por-ponto',
       '/quanto-cobrar/marido-de-aluguel',
       '/quanto-cobrar/pedreiro-diaria-ou-m2',
+      '/como-fazer/orcamento-pelo-whatsapp',
+      '/quanto-cobrar/instalacao-de-ar-condicionado',
+      '/como-fazer/recibo-de-prestacao-de-servico',
+      '/como-fazer/orcamento-de-reforma',
     ])
     const sitemap = sitemapXml('2026-11-25')
     for (const g of GUIAS) {
@@ -55,6 +59,23 @@ describe('guias de preço e de como fazer', () => {
     const ids = MODELOS.map((m) => m.id)
     for (const id of servico.escolhas ?? []) expect(ids).toContain(id)
     expect(servico.escolhas?.length).toBeGreaterThan(3)
+  })
+
+  it('todo guia tem uma chamada: profissão, escolha de profissão ou conta grátis', () => {
+    const ids = MODELOS.map((m) => m.id)
+    for (const g of GUIAS) {
+      const chamadas = [g.profissao, g.escolhas?.length, g.conta].filter(Boolean)
+      expect(chamadas, g.slug).toHaveLength(1)
+      for (const id of g.escolhas ?? []) expect(ids, g.slug).toContain(id)
+    }
+    expect(GUIAS.find((g) => g.slug === 'instalacao-de-ar-condicionado')?.profissao).toBe('ar-condicionado')
+    expect(GUIAS.find((g) => g.slug === 'orcamento-de-reforma')?.profissao).toBe('pedreiro')
+  })
+
+  it('o recibo leva a criar a conta grátis, com o utm do SEO', () => {
+    const recibo = GUIAS.find((g) => g.slug === 'recibo-de-prestacao-de-servico')!
+    expect(recibo.conta).toBe(true)
+    expect(linkContaDoGuia(recibo)).toBe('/entrar?modo=criar&utm_source=site&utm_medium=seo&utm_campaign=recibo-de-prestacao-de-servico')
   })
 
   it('acha o guia pelo endereço, com ou sem barra no fim', () => {

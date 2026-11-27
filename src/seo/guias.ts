@@ -26,6 +26,8 @@ export interface ConteudoGuia {
   profissao?: ProfissaoId
   /** Profissões oferecidas quando o guia vale para qualquer serviço. */
   escolhas?: ProfissaoId[]
+  /** O documento do guia só existe na conta (ex.: recibo): a chamada é "criar conta grátis", não o gerador. */
+  conta?: boolean
   perguntas: [string, string][]
   /** Links para modelo e calculadora relacionados: [texto, caminho]. */
   relacionados: [string, string][]
@@ -326,6 +328,253 @@ export const GUIAS: ConteudoGuia[] = [
       ['Modelo de orçamento para pedreiro', '/modelo-de-orcamento/pedreiro'],
     ],
   },
+  {
+    tipo: 'como-fazer',
+    slug: 'orcamento-pelo-whatsapp',
+    titulo: 'Como mandar orçamento pelo WhatsApp e fechar o serviço',
+    h1: 'Como mandar orçamento pelo WhatsApp',
+    descricao:
+      'Mensagem curta, PDF organizado e aprovação por link: como enviar orçamento pelo WhatsApp sem o cliente sumir. Grátis, direto do celular.',
+    resposta:
+      'Mande no mesmo dia uma mensagem curta com o orçamento em PDF ou em link. O documento traz os itens, o total, o prazo e a validade. Se o cliente não responder, pergunte se ficou alguma dúvida.',
+    passos: [
+      {
+        titulo: '1. Monte o orçamento antes de escrever',
+        texto:
+          'Nada de preço solto no meio da conversa. Monte um documento com seus dados, os do cliente, os itens com quantidade e valor, o total, o prazo, a forma de pagamento e a validade.',
+      },
+      {
+        titulo: '2. Escreva uma mensagem curta',
+        texto:
+          'Três linhas bastam: um cumprimento com o nome do cliente, o serviço e o total, e um convite para aprovar ou tirar dúvida. Exemplo: "Oi, Ana! Segue o orçamento da pintura da sala. Qualquer dúvida, me chama."',
+      },
+      {
+        titulo: '3. Anexe o PDF ou mande o link',
+        texto:
+          'O PDF fica salvo no celular do cliente e dá para encaminhar para quem divide a decisão. O link abre em qualquer celular e deixa o cliente aprovar com um toque.',
+      },
+      {
+        titulo: '4. Mande no mesmo dia da visita',
+        texto:
+          'Quanto mais rápido, maior a chance de fechar. O cliente costuma pedir mais de um orçamento, e quem responde primeiro sai na frente. Monte o orçamento pelo celular, ainda no local, se puder.',
+      },
+      {
+        titulo: '5. Acompanhe sem incomodar',
+        texto:
+          'Sem resposta em dois ou três dias, mande uma mensagem simples: "Ficou alguma dúvida no orçamento?". Se o cliente pedir desconto, mude o que vai ser feito, e não só o preço.',
+      },
+      {
+        titulo: '6. Guarde a aprovação',
+        texto:
+          'Peça o "aprovado" por escrito ou pelo link. Assim fica registrado o que foi combinado, caso surja dúvida no meio do serviço.',
+      },
+    ],
+    itens: [
+      'Seus dados e os dados do cliente',
+      'Serviços com quantidade, valor e total',
+      'Prazo de execução e forma de pagamento',
+      'Validade do orçamento, com data',
+      'Garantia do serviço',
+    ],
+    escolhas: ['eletricista', 'pintor', 'pedreiro', 'encanador', 'marido-de-aluguel', 'ar-condicionado', 'diarista', 'gesseiro', 'outro'],
+    perguntas: [
+      ['Como mandar orçamento pelo WhatsApp de forma profissional?', 'Monte um documento com os itens, o total, o prazo e a validade. Envie em PDF ou link com uma mensagem curta. Evite mandar só o preço solto na conversa.'],
+      ['PDF ou link: qual é melhor?', 'O PDF é bom para o cliente guardar e encaminhar. O link deixa o cliente aprovar com um toque e avisa você quando ele aprova. Dá para usar os dois.'],
+      ['O que escrever na mensagem do orçamento?', 'O nome do cliente, o serviço, o total e um convite para aprovar ou tirar dúvida. Três linhas bastam. Os detalhes ficam no documento.'],
+      ['E se o cliente visualizar e não responder?', 'Espere dois ou três dias e pergunte se ficou alguma dúvida. Uma mensagem educada traz muita gente de volta. Não precisa baixar o preço por conta própria.'],
+      ['Precisa instalar aplicativo para fazer o orçamento?', 'No Q3 Orça, não. O gerador funciona no navegador do celular, sem cadastro, e baixa o PDF na hora. Com a conta grátis você também envia por link para o cliente aprovar.'],
+    ],
+    relacionados: [
+      ['Como fazer orçamento de serviço', '/como-fazer/orcamento-de-servico'],
+      ['Modelos de orçamento por profissão', '/modelos-de-orcamento'],
+      ['Gerador de orçamento', CAMINHO_GERADOR_SEM_CADASTRO],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'instalacao-de-ar-condicionado',
+    titulo: 'Quanto cobrar para instalar ar-condicionado split',
+    h1: 'Quanto cobrar para instalar ar-condicionado split',
+    descricao:
+      'Calcule o preço da instalação de split: BTUs, metros de tubulação, ponto elétrico, suporte e vácuo. Monte o orçamento com mão de obra e material.',
+    resposta:
+      'Separe a instalação básica dos adicionais. A básica sai das horas que você leva multiplicadas pelo valor da sua hora. Tubulação extra, ponto elétrico, suporte, dreno longo e trabalho em altura entram como itens à parte.',
+    passos: [
+      {
+        titulo: '1. Defina a sua instalação básica',
+        texto:
+          'Escreva o que ela inclui: fixar a evaporadora e a condensadora, passar a tubulação até um certo número de metros, fazer o vácuo, ligar e testar. O que passar disso é adicional.',
+      },
+      {
+        titulo: '2. Preço da básica = horas × valor da hora',
+        texto:
+          'Use o tempo real que você leva, com a dupla se trabalha com ajudante. Aparelhos de mais BTUs costumam ser maiores e mais pesados e levam mais tempo: tenha um preço para cada faixa de BTUs que você instala.',
+      },
+      {
+        titulo: '3. Cobre a tubulação extra por metro',
+        texto:
+          'Meça a distância entre as duas unidades. O que passar dos metros da básica vira um item por metro, com o par de tubos de cobre, o isolamento e o cabo. Escreva quantos metros estão inclusos.',
+      },
+      {
+        titulo: '4. Veja o ponto elétrico e o dreno',
+        texto:
+          'O split precisa de um circuito próprio, com o disjuntor certo para o aparelho. Se não existe, é um item a mais (ou serviço de eletricista). Dreno longo ou bomba de dreno também entram à parte.',
+      },
+      {
+        titulo: '5. Suporte, altura e acabamento',
+        texto:
+          'Suporte da condensadora, furo em parede de concreto, andaime ou trabalho em altura, canaleta e acabamento de alvenaria. Cada um vira uma linha, com o seu preço.',
+      },
+      {
+        titulo: '6. Material separado da mão de obra',
+        texto:
+          'Liste tubos, isolamento, cabo, suporte e disjuntor com quantidade. Se o cliente compra o kit, escreva "material por conta do cliente" e diga o que precisa ter.',
+      },
+    ],
+    itens: [
+      'Instalação básica: o que inclui e quantos metros de tubulação',
+      'Potência do aparelho em BTUs',
+      'Tubulação extra por metro, suporte, dreno e ponto elétrico',
+      'Trabalho em altura ou andaime, se houver',
+      'Material com quantidade (ou "por conta do cliente")',
+      'Prazo, forma de pagamento, validade e garantia da instalação',
+    ],
+    profissao: 'ar-condicionado',
+    perguntas: [
+      ['Como calcular o preço da instalação de ar-condicionado?', 'Defina o que a instalação básica inclui e cobre pelas horas que você leva vezes o valor da sua hora. Tubulação extra, ponto elétrico, suporte e altura entram como itens à parte.'],
+      ['Split de mais BTUs custa mais para instalar?', 'Em geral, sim. O aparelho é maior e mais pesado, e o serviço leva mais tempo. Tenha um preço da básica para cada faixa de BTUs que você instala.'],
+      ['Como cobrar a tubulação a mais?', 'Por metro, além dos metros que a básica inclui. Some o par de tubos de cobre, o isolamento e o cabo. Escreva no orçamento quantos metros estão inclusos.'],
+      ['O ponto elétrico entra na instalação?', 'Só se você fizer. O split pede um circuito próprio. Se o local não tem, coloque como item separado ou indique um eletricista.'],
+      ['Existe tabela oficial de preço de instalação de split?', 'Não há tabela obrigatória. O preço muda com a região, os BTUs, a distância entre as unidades e quem fornece o material. Calcule pelo seu tempo e pelo seu custo.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para ar-condicionado', '/modelo-de-orcamento/ar-condicionado'],
+      ['Quanto cobrar por ponto elétrico', '/quanto-cobrar/eletricista-por-ponto'],
+    ],
+  },
+  {
+    tipo: 'como-fazer',
+    slug: 'recibo-de-prestacao-de-servico',
+    titulo: 'Recibo de prestação de serviço: o que pôr e modelo',
+    h1: 'Recibo de prestação de serviço',
+    descricao:
+      'O que um recibo de prestação de serviço precisa ter (e a diferença para o RPA). Gere orçamento, recibo e garantia no mesmo app, grátis.',
+    resposta:
+      'O recibo prova que o cliente pagou. Ele traz quem recebeu, quem pagou, o valor em número e por extenso, o serviço, a data e a assinatura. Faça um recibo para cada pagamento, inclusive a entrada.',
+    passos: [
+      {
+        titulo: '1. Quem recebe',
+        texto: 'Seu nome completo ou o nome da empresa, CPF ou CNPJ e telefone. É você quem assina o recibo.',
+      },
+      {
+        titulo: '2. Quem paga',
+        texto: 'Nome do cliente e, se ele pedir, o CPF ou CNPJ. Coloque também o endereço do serviço.',
+      },
+      {
+        titulo: '3. Valor em número e por extenso',
+        texto:
+          'Escreva o valor dos dois jeitos, para não haver dúvida nem rasura. Diga se é o pagamento total, a entrada ou uma parcela, e quanto ainda falta.',
+      },
+      {
+        titulo: '4. O serviço e a forma de pagamento',
+        texto:
+          'Descreva o serviço em uma linha ou cite o número do orçamento aprovado. Diga como o cliente pagou: Pix, dinheiro, cartão ou transferência.',
+      },
+      {
+        titulo: '5. Data, cidade e assinatura',
+        texto: 'Data do pagamento, cidade e a sua assinatura. Entregue uma via ao cliente e guarde a sua, em papel ou PDF.',
+      },
+      {
+        titulo: '6. Recibo e RPA não são a mesma coisa',
+        texto:
+          'O RPA (Recibo de Pagamento a Autônomo) é usado quando uma empresa paga um autônomo pessoa física e precisa reter impostos. Quem preenche é a empresa. No dia a dia com cliente pessoa física, o recibo simples resolve.',
+      },
+    ],
+    itens: [
+      'Nome e CPF ou CNPJ de quem recebe',
+      'Nome de quem paga e endereço do serviço',
+      'Valor em número e por extenso',
+      'Serviço feito ou número do orçamento',
+      'Forma de pagamento, se é total, entrada ou parcela',
+      'Data, cidade e assinatura',
+    ],
+    conta: true,
+    perguntas: [
+      ['O que precisa ter num recibo de prestação de serviço?', 'Nome e CPF ou CNPJ de quem recebe, nome de quem paga, valor em número e por extenso, descrição do serviço, forma de pagamento, data e assinatura.'],
+      ['Qual a diferença entre recibo e RPA?', 'O recibo simples prova um pagamento entre você e o cliente. O RPA é usado quando uma empresa paga um autônomo pessoa física e retém impostos. Quem faz o RPA é a empresa que paga.'],
+      ['Recibo substitui nota fiscal?', 'Não. O recibo prova o pagamento, mas não substitui a nota fiscal quando ela for obrigatória. Se você é MEI e atende empresas, confira com o seu contador quando a nota é exigida.'],
+      ['Preciso fazer recibo da entrada?', 'Sim. Faça um recibo para cada pagamento e escreva se é entrada, parcela ou o total. No final, fica claro quanto o cliente já pagou.'],
+    ],
+    relacionados: [
+      ['Como fazer orçamento de serviço', '/como-fazer/orcamento-de-servico'],
+      ['Como mandar orçamento pelo WhatsApp', '/como-fazer/orcamento-pelo-whatsapp'],
+      ['Modelos de orçamento por profissão', '/modelos-de-orcamento'],
+    ],
+  },
+  {
+    tipo: 'como-fazer',
+    slug: 'orcamento-de-reforma',
+    titulo: 'Modelo de orçamento de reforma: itens, etapas e prazo',
+    h1: 'Como fazer orçamento de reforma',
+    descricao:
+      'Como montar orçamento de pequena reforma por etapa: demolição, alvenaria, elétrica, hidráulica, acabamento. Modelo grátis para enviar no celular.',
+    resposta:
+      'Divida a reforma em etapas, na ordem em que a obra acontece. Em cada etapa, liste os serviços com quantidade e preço, e separe o material. No fim, some tudo e diga o prazo de cada etapa.',
+    passos: [
+      {
+        titulo: '1. Visite e meça tudo',
+        texto:
+          'Anote as medidas de cada cômodo, o que sai e o que entra. Fotografe o antes. Pergunte ao cliente o que é obrigatório e o que é desejo: isso ajuda a montar opções.',
+      },
+      {
+        titulo: '2. Separe por etapa',
+        texto:
+          'Uma sequência comum: demolição e retirada de entulho, alvenaria, elétrica, hidráulica, reboco e contrapiso, revestimento, pintura e limpeza final. Cada etapa vira um bloco do orçamento.',
+      },
+      {
+        titulo: '3. Um item por serviço, com quantidade',
+        texto:
+          'Dentro de cada etapa, um serviço por linha: "contrapiso, 12 m²", "ponto de tomada novo, 3 un.", "caçamba de entulho, 1 un.". Use m², metro, ponto ou unidade.',
+      },
+      {
+        titulo: '4. Preço pela sua conta',
+        texto:
+          'Para cada item, use a sua diária e a sua produtividade, ou as horas vezes o valor da sua hora. Serviço de outro profissional, como eletricista ou gesseiro, entra com o preço que ele passar.',
+      },
+      {
+        titulo: '5. Material à parte, com quem compra',
+        texto:
+          'Liste o material de cada etapa com quantidade. Diga se você compra e repassa, ou se o cliente compra. Escreva que o preço do material pode mudar até a compra.',
+      },
+      {
+        titulo: '6. Prazo, pagamento por etapa e imprevistos',
+        texto:
+          'Diga quantos dias leva cada etapa. Combine o pagamento por etapa concluída. Escreva que o que aparecer depois de abrir parede ou piso vira um item novo, aprovado antes de fazer.',
+      },
+    ],
+    itens: [
+      'Etapas da obra, na ordem em que acontecem',
+      'Serviços de cada etapa, com quantidade e unidade',
+      'Valor de cada item, subtotal por etapa e total',
+      'Material por etapa e quem compra',
+      'Prazo de cada etapa e pagamento por etapa',
+      'Como tratar imprevistos, validade do orçamento e garantia',
+    ],
+    profissao: 'pedreiro',
+    perguntas: [
+      ['Como fazer um orçamento de reforma?', 'Divida a obra em etapas, liste os serviços de cada etapa com quantidade e preço, separe o material e diga o prazo e a forma de pagamento. No fim, some tudo.'],
+      ['Quais etapas colocar no orçamento de reforma?', 'As que a obra tiver, na ordem: demolição, alvenaria, elétrica, hidráulica, reboco e contrapiso, revestimento, pintura e limpeza. Pule as que não entram.'],
+      ['Como cobrar uma reforma: por etapa ou valor fechado?', 'O total pode ser fechado, mas o pagamento por etapa concluída é mais seguro para os dois lados. O cliente paga pelo que viu pronto e você não financia a obra.'],
+      ['E se aparecer um problema no meio da obra?', 'Escreva no orçamento que imprevisto vira item novo, com preço aprovado antes de fazer. Mostre ao cliente com foto o que apareceu.'],
+    ],
+    relacionados: [
+      ['Diária ou m²: quanto cobrar como pedreiro', '/quanto-cobrar/pedreiro-diaria-ou-m2'],
+      ['Modelo de orçamento para pedreiro', '/modelo-de-orcamento/pedreiro'],
+      ['Calculadora de piso e argamassa', '/calculadora/piso'],
+      ['Quanto cobrar por m² de pintura', '/quanto-cobrar/pintura-por-m2'],
+    ],
+  },
 ]
 
 export const caminhoGuia = (g: ConteudoGuia) => `/${g.tipo}/${g.slug}`
@@ -339,4 +588,10 @@ export function guiaPorCaminho(caminho: string): ConteudoGuia | undefined {
 export function linkGeradorDoGuia(g: ConteudoGuia, profissao: ProfissaoId): string {
   const p = new URLSearchParams({ profissao, utm_source: 'site', utm_medium: 'seo', utm_campaign: g.slug })
   return `${CAMINHO_GERADOR_SEM_CADASTRO}?${p.toString()}`
+}
+
+/** Botão do guia para criar a conta grátis, quando o documento não sai do gerador sem cadastro (ex.: recibo). */
+export function linkContaDoGuia(g: ConteudoGuia): string {
+  const p = new URLSearchParams({ modo: 'criar', utm_source: 'site', utm_medium: 'seo', utm_campaign: g.slug })
+  return `/entrar?${p.toString()}`
 }
