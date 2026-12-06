@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { modeloPorId } from '../../domain/templates'
 import { contarEtapa } from '../../lib/origem'
+import { caminhoGuia, guiaDePrecoDaProfissao } from '../../seo/guias'
 import { caminhoProfissao } from '../../seo/paginas'
 import { profissaoPorSlug, PROFISSOES_SEO } from '../../seo/profissoes'
 import { IconeCheck, IconeSeta } from '../../ui/Icones'
@@ -59,6 +60,7 @@ export function ModeloProfissao() {
   const modelo = modeloPorId(conteudo.id)
   const chamada = `/entrar?modo=criar&modelo=${conteudo.id}`
   const outras = PROFISSOES_SEO.filter((p) => p.slug !== conteudo.slug).slice(0, 6)
+  const guiaDePreco = guiaDePrecoDaProfissao(conteudo.id)
 
   return (
     <div>
@@ -127,6 +129,11 @@ export function ModeloProfissao() {
                   </li>
                 ))}
               </ul>
+              {guiaDePreco && (
+                <Link to={caminhoGuia(guiaDePreco)} className="mt-6 inline-flex items-center gap-1.5 font-semibold text-brasa-700 underline underline-offset-2">
+                  {guiaDePreco.h1}: a conta passo a passo <IconeSeta tamanho={16} />
+                </Link>
+              )}
             </div>
             <div>
               <h2 className="text-3xl font-extrabold">Tudo o que vem junto, de graça</h2>
