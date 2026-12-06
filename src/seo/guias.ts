@@ -575,9 +575,299 @@ export const GUIAS: ConteudoGuia[] = [
       ['Quanto cobrar por m² de pintura', '/quanto-cobrar/pintura-por-m2'],
     ],
   },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'encanador',
+    titulo: 'Quanto cobrar como encanador: tabela por serviço',
+    h1: 'Quanto cobrar como encanador',
+    descricao:
+      'Vazamento, troca de registro, desentupimento ou ponto novo: monte a sua tabela de encanador pelo valor da sua hora e mande o orçamento pelo WhatsApp.',
+    resposta:
+      'Para cada serviço, estime o tempo que você leva do começo ao teste final e multiplique pelo valor da sua hora. Peças e conexões vão à parte. Tenha um valor mínimo por chamado e diga antes se a visita é cobrada.',
+    passos: [
+      {
+        titulo: '1. Descubra o valor da sua hora',
+        texto:
+          'A hora precisa pagar a renda que você quer e os gastos do trabalho: carro, ferramentas, celular, MEI. Divida pelas horas que você realmente cobra, sem trânsito e compra de material. A calculadora do valor da hora faz essa conta.',
+      },
+      {
+        titulo: '2. Separe os serviços que você mais faz',
+        texto:
+          'Troca de torneira, reparo de descarga, troca de registro, caça a vazamento, desentupimento de pia ou ralo, instalação de vaso, aquecedor e ponto novo de água ou esgoto. Cada um vira uma linha da tabela.',
+      },
+      {
+        titulo: '3. Anote o tempo real de cada um',
+        texto:
+          'Troca de peça é rápida. Caça a vazamento e ponto novo levam mais: tem quebra de parede ou piso, conexão, teste de pressão e acabamento. Se não sabe o tempo, cronometre os próximos serviços.',
+      },
+      {
+        titulo: '4. Preço do serviço = horas × valor da hora',
+        texto:
+          'Exemplo de conta: se trocar um registro leva 2 horas com o fechamento da água e o teste, o preço da mão de obra é 2 × o valor da sua hora. Arredonde para um número fácil e use de novo no próximo cliente.',
+      },
+      {
+        titulo: '5. Vazamento escondido: orce por etapa',
+        texto:
+          'Quando não dá para ver o problema, cobre primeiro a localização do vazamento. Depois de abrir, mande um segundo orçamento com o conserto e o acabamento. Assim você não trabalha de graça se o problema for maior.',
+      },
+      {
+        titulo: '6. Peças, quebra e acabamento à parte',
+        texto:
+          'Tubo, conexão, registro e cola entram como material, com quantidade. Se precisar quebrar azulejo ou piso, diga quem repõe o revestimento. Escreva isso no orçamento antes de começar.',
+      },
+    ],
+    itens: [
+      'Cada serviço numa linha: troca de registro, desentupimento, ponto novo',
+      'Preço por serviço, ou horas estimadas e valor da hora',
+      'Peças e conexões com quantidade (ou "por conta do cliente")',
+      'Quem repõe azulejo ou piso, se houver quebra',
+      'Valor mínimo ou visita, prazo, pagamento, validade e garantia',
+    ],
+    profissao: 'encanador',
+    perguntas: [
+      ['Como montar uma tabela de preços de encanador?', 'Liste os serviços que você mais faz, anote o tempo real de cada um e multiplique pelo valor da sua hora. Peças ficam separadas. Revise a tabela quando os seus gastos mudarem.'],
+      ['Quanto cobrar para achar um vazamento?', 'Cobre a localização como um serviço próprio, pelo tempo que você leva. O conserto vem num segundo orçamento, depois de abrir a parede ou o piso e ver o tamanho do problema.'],
+      ['Desentupimento tem preço fixo?', 'Pode ter um preço por tipo (pia, ralo, vaso), desde que seja simples. Se precisar de máquina ou de abrir a tubulação, avise o cliente e faça um item novo.'],
+      ['Devo cobrar a visita?', 'É uma escolha sua, mas combine antes. Muitos cobram a visita e abatem o valor se o cliente fechar o serviço. Escreva isso no orçamento.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para encanador', '/modelo-de-orcamento/encanador'],
+      ['Quanto cobrar como marido de aluguel', '/quanto-cobrar/marido-de-aluguel'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'jardinagem',
+    titulo: 'Quanto cobrar por jardinagem: por visita, m² ou mês',
+    h1: 'Quanto cobrar por jardinagem',
+    descricao:
+      'Corte de grama, poda e manutenção de jardim: veja como cobrar por visita, por m² ou por contrato mensal, com a conta feita pelo valor da sua hora.',
+    resposta:
+      'Comece pelo valor da sua hora. Serviço avulso, como corte de grama ou poda, você cobra pelo tempo estimado. Cliente fixo paga um valor por mês, com as visitas e o que entra em cada uma escritos no orçamento.',
+    passos: [
+      {
+        titulo: '1. Calcule o valor da sua hora',
+        texto:
+          'Some a renda que você quer e os gastos do mês: transporte, combustível da roçadeira, manutenção das máquinas, celular e MEI. Divida pelas horas que você realmente cobra. A calculadora do valor da hora faz isso.',
+      },
+      {
+        titulo: '2. Meça a área e veja o estado do jardim',
+        texto:
+          'Grama alta, mato fechado e terreno inclinado levam mais tempo que um gramado cuidado. Anote a área em m², o tipo de serviço e as dificuldades: escada, pouco acesso, plantas grandes.',
+      },
+      {
+        titulo: '3. Avulso: horas estimadas × valor da hora',
+        texto:
+          'Exemplo de conta: se cortar a grama e limpar um quintal leva 3 horas, o preço é 3 × o valor da sua hora. Quando você já conhece o seu ritmo, transforme isso num preço por m² para orçar mais rápido.',
+      },
+      {
+        titulo: '4. Cliente fixo: valor por mês',
+        texto:
+          'Some as horas de todas as visitas do mês e multiplique pelo valor da hora. Escreva quantas visitas, o que entra em cada uma (corte, rastelo, poda leve) e o que é cobrado à parte, como poda grande ou adubação.',
+      },
+      {
+        titulo: '5. Retirada de entulho verde e insumos',
+        texto:
+          'Galhos e grama cortada precisam de destino. Diga se a retirada está incluída ou se é cobrada à parte. Adubo, terra, mudas e defensivos entram como material, com quantidade.',
+      },
+    ],
+    itens: [
+      'Serviço e área: corte de grama, poda, limpeza de terreno, em m²',
+      'Preço por visita, por m² ou valor mensal com o número de visitas',
+      'O que entra em cada visita e o que é cobrado à parte',
+      'Retirada do material cortado: incluída ou à parte',
+      'Insumos e mudas, prazo, pagamento, validade',
+    ],
+    profissao: 'jardinagem',
+    perguntas: [
+      ['Como cobrar manutenção de jardim por mês?', 'Some as horas de todas as visitas do mês e multiplique pelo valor da sua hora. No orçamento, escreva quantas visitas são e o que entra em cada uma, para o cliente saber o que está pagando.'],
+      ['É melhor cobrar por m² ou por visita?', 'Por m² é bom para corte de grama em áreas parecidas. Por visita ou por hora é melhor quando o jardim tem muita poda e detalhe. Nos dois casos, a base é o valor da sua hora.'],
+      ['Cobro a retirada da grama e dos galhos?', 'Se você leva o material embora, isso tem custo de tempo e de transporte. Inclua no preço ou cobre à parte, mas diga antes e escreva no orçamento.'],
+      ['Terreno com mato alto custa mais?', 'Sim. Mato fechado e terreno inclinado levam mais tempo e gastam mais a máquina. Veja o local antes ou peça fotos, e ajuste as horas estimadas.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para jardinagem', '/modelo-de-orcamento/jardinagem'],
+      ['Como fazer orçamento de serviço', '/como-fazer/orcamento-de-servico'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'gesso-e-drywall-por-m2',
+    titulo: 'Quanto cobrar por m² de gesso e drywall',
+    h1: 'Quanto cobrar por m² de gesso e drywall',
+    descricao:
+      'Forro, parede de drywall, sanca e moldura: veja como chegar ao seu preço por m² e por metro linear, com mão de obra e material separados no orçamento.',
+    resposta:
+      'Descubra quantos m² você faz por dia em cada tipo de serviço. Divida o valor do seu dia por essa produção: esse é o seu preço por m² de mão de obra. Sanca e moldura vão por metro linear. O material fica à parte.',
+    passos: [
+      {
+        titulo: '1. Calcule o valor do seu dia',
+        texto:
+          'Some a renda que você quer e os gastos do mês: ferramentas, andaime, transporte, ajudante, celular e MEI. Divida pelos dias que você realmente trabalha. A calculadora do valor da hora ajuda nessa conta.',
+      },
+      {
+        titulo: '2. Saiba a sua produção por tipo de serviço',
+        texto:
+          'Forro liso rende mais que forro com recorte. Parede de drywall com isolamento leva mais que parede simples. Anote quantos m² você faz por dia em cada um, pelos seus últimos serviços.',
+      },
+      {
+        titulo: '3. Preço por m² = valor do dia ÷ m² por dia',
+        texto:
+          'Exemplo de conta: se você faz 20 m² de forro por dia, o preço da mão de obra por m² é o valor do seu dia dividido por 20. Faça a mesma conta para parede, sanca e cada serviço da sua lista.',
+      },
+      {
+        titulo: '4. Sanca, moldura e tabica por metro linear',
+        texto:
+          'Esses acabamentos são medidos em metros, não em m². Use a mesma lógica: quantos metros você faz por dia e o valor do seu dia. Recorte para spot e iluminação embutida pode virar um item por unidade.',
+      },
+      {
+        titulo: '5. Material, altura e acabamento à parte',
+        texto:
+          'Placa, perfil, parafuso, massa e fita entram como material, com quantidade. Pé-direito alto pede andaime e mais tempo. Diga se a massa e o lixamento para pintura estão incluídos.',
+      },
+    ],
+    itens: [
+      'Cada serviço numa linha: forro, parede, sanca, moldura',
+      'Área em m² ou metragem linear e preço por unidade',
+      'Material com quantidade (ou "por conta do cliente")',
+      'Recortes para spot e iluminação, por unidade',
+      'Se entrega pronto para pintura, prazo, pagamento e garantia',
+    ],
+    profissao: 'gesseiro',
+    perguntas: [
+      ['Como calcular o preço do m² de gesso?', 'Divida o valor do seu dia de trabalho pelos m² que você faz por dia naquele tipo de serviço. O resultado é a mão de obra por m². O material entra à parte, com quantidade.'],
+      ['Forro e parede de drywall têm o mesmo preço por m²?', 'Normalmente não. Cada um tem uma produção diferente por dia, com estrutura, isolamento e acabamento diferentes. Faça a conta separada e coloque linhas separadas no orçamento.'],
+      ['Como cobrar sanca e moldura?', 'Por metro linear. Veja quantos metros você faz por dia e divida o valor do seu dia por essa produção. Recorte para iluminação pode virar item por unidade.'],
+      ['O preço do gesso inclui o material?', 'Depende do combinado. O mais claro é separar mão de obra e material no orçamento, ou escrever "material por conta do cliente".'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para gesso e drywall', '/modelo-de-orcamento/gesso-e-drywall'],
+      ['Como fazer orçamento de reforma', '/como-fazer/orcamento-de-reforma'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'instalacao-de-cameras',
+    titulo: 'Quanto cobrar por instalação de câmeras (CFTV)',
+    h1: 'Quanto cobrar por instalação de câmeras',
+    descricao:
+      'Preço por câmera, cabeamento e configuração do DVR e do app: monte o orçamento de CFTV pelo valor da sua hora, com equipamento e serviço separados.',
+    resposta:
+      'Estime o tempo de cada câmera (fixação, cabo, conector e ajuste) e multiplique pelo valor da sua hora. Some a instalação do gravador e a configuração no celular do cliente. Equipamento e cabo vão em linhas próprias.',
+    passos: [
+      {
+        titulo: '1. Descubra o valor da sua hora',
+        texto:
+          'A hora paga a renda que você quer e os gastos: escada, ferramentas, testador, carro, celular e MEI. Divida pelas horas que você realmente cobra. A calculadora do valor da hora faz essa conta.',
+      },
+      {
+        titulo: '2. Faça a visita técnica e conte os pontos',
+        texto:
+          'Anote quantas câmeras, a altura de cada uma, o caminho do cabo até o gravador e se tem tubulação pronta ou vai ser aparente. Cabo passando por forro, laje ou área externa leva mais tempo.',
+      },
+      {
+        titulo: '3. Preço por câmera = horas × valor da hora',
+        texto:
+          'Exemplo de conta: se cada câmera leva 1,5 hora com fixação, cabo e conector, o preço por câmera é 1,5 × o valor da sua hora. Câmera em lugar alto ou de difícil acesso pode ter um preço maior.',
+      },
+      {
+        titulo: '4. Gravador, rede e configuração',
+        texto:
+          'Instalar o DVR ou NVR, o HD, a fonte e o nobreak e deixar o acesso pelo celular funcionando é um item próprio. Inclua o tempo de explicar o app ao cliente.',
+      },
+      {
+        titulo: '5. Equipamento, cabo e garantia',
+        texto:
+          'Câmeras, gravador, HD, cabo, conectores e caixas entram com quantidade. Se o cliente compra o equipamento, escreva isso. Diga a garantia do serviço e a do fabricante, separadas.',
+      },
+    ],
+    itens: [
+      'Quantidade de câmeras e preço de instalação por câmera',
+      'Instalação e configuração do gravador e do acesso pelo celular',
+      'Metros de cabo, tubulação e conectores',
+      'Equipamentos com quantidade (ou "fornecidos pelo cliente")',
+      'Prazo, pagamento, validade e garantia do serviço',
+    ],
+    profissao: 'cftv',
+    perguntas: [
+      ['Como cobrar instalação de câmeras?', 'O jeito mais comum é por câmera, com a configuração do gravador e do app em um item à parte. A base é o tempo que cada câmera leva vezes o valor da sua hora.'],
+      ['Cabeamento entra no preço da câmera?', 'Pode entrar quando o caminho é curto e parecido. Em casa grande, com cabo por forro ou área externa, cobre o cabeamento por metro ou por ponto, à parte.'],
+      ['Cobro a configuração do app no celular?', 'Sim, é tempo de trabalho. Coloque como um item: instalar o gravador, liberar o acesso remoto e explicar o app ao cliente.'],
+      ['E se o cliente já comprou as câmeras?', 'Cobre só a instalação e escreva "equipamento fornecido pelo cliente". A garantia do equipamento fica com o fabricante; a sua é a do serviço.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para instalação de câmeras', '/modelo-de-orcamento/instalacao-de-cameras'],
+      ['Quanto cobrar por ponto elétrico', '/quanto-cobrar/eletricista-por-ponto'],
+    ],
+  },
+  {
+    tipo: 'quanto-cobrar',
+    slug: 'ensaio-fotografico',
+    titulo: 'Quanto cobrar por ensaio fotográfico e evento',
+    h1: 'Quanto cobrar por ensaio fotográfico',
+    descricao:
+      'Ensaio, evento ou foto de produto: some as horas de captação e de edição, o deslocamento e o equipamento, e monte pacotes claros para o cliente.',
+    resposta:
+      'O preço sai de todas as horas do trabalho, não só das horas de foto: conversa, deslocamento, captação, seleção e edição. Multiplique pelo valor da sua hora e monte pacotes com o número de fotos editadas e o prazo de entrega.',
+    passos: [
+      {
+        titulo: '1. Calcule o valor da sua hora',
+        texto:
+          'Some a renda que você quer e os gastos do mês: câmera, lentes e o desgaste delas, computador, programas de edição, armazenamento, transporte e MEI. Divida pelas horas que você realmente cobra.',
+      },
+      {
+        titulo: '2. Conte todas as horas do trabalho',
+        texto:
+          'Um ensaio de 1 hora não leva 1 hora: tem conversa com o cliente, ida e volta, captação, seleção, edição e entrega. Some tudo. A edição costuma levar mais que a captação.',
+      },
+      {
+        titulo: '3. Preço = horas totais × valor da hora',
+        texto:
+          'Exemplo de conta: se o ensaio soma 6 horas entre captação, deslocamento e edição, o preço é 6 × o valor da sua hora. Some aluguel de estúdio, figurino ou cenário quando houver.',
+      },
+      {
+        titulo: '4. Monte pacotes simples',
+        texto:
+          'Dois ou três pacotes com número de fotos editadas, tempo de captação e prazo de entrega. Foto extra tem preço por unidade. Assim o cliente escolhe e você não negocia do zero toda vez.',
+      },
+      {
+        titulo: '5. Sinal, direitos de uso e entrega',
+        texto:
+          'Peça um sinal para reservar a data. Escreva como as fotos serão entregues (galeria, link, impressas), em quanto tempo, e se o cliente pode usar as fotos em propaganda.',
+      },
+    ],
+    itens: [
+      'Pacote escolhido: tempo de captação e número de fotos editadas',
+      'Preço de foto extra e de horas a mais no evento',
+      'Deslocamento, estúdio ou cenário, se houver',
+      'Forma e prazo de entrega das fotos',
+      'Sinal para reservar a data, pagamento, validade e uso das imagens',
+    ],
+    profissao: 'fotografo',
+    perguntas: [
+      ['Como calcular o preço de um ensaio fotográfico?', 'Some todas as horas: conversa, deslocamento, captação, seleção e edição. Multiplique pelo valor da sua hora, que precisa pagar também o equipamento e os programas.'],
+      ['Cobro por hora ou por pacote?', 'Pacote é mais fácil para o cliente escolher. Por hora funciona em evento, quando não se sabe quanto vai durar. Nos dois casos, a base é o valor da sua hora.'],
+      ['Devo pedir sinal para reservar a data?', 'Sim. O sinal garante que o cliente não desiste em cima da hora, quando você já recusou outro trabalho. Escreva no orçamento se ele é devolvido em caso de cancelamento.'],
+      ['Preciso escrever o uso das fotos no orçamento?', 'É o mais seguro. Diga se as fotos são para uso pessoal ou se o cliente pode usar em propaganda, e se você pode usar no seu portfólio.'],
+    ],
+    relacionados: [
+      ['Quanto cobrar por hora', '/calculadora/valor-da-hora'],
+      ['Modelo de orçamento para fotógrafo', '/modelo-de-orcamento/fotografo'],
+      ['Como fazer orçamento pelo WhatsApp', '/como-fazer/orcamento-pelo-whatsapp'],
+    ],
+  },
 ]
 
 export const caminhoGuia = (g: ConteudoGuia) => `/${g.tipo}/${g.slug}`
+
+/** Guia de preço (/quanto-cobrar) da profissão, para o link interno na página do modelo. */
+export function guiaDePrecoDaProfissao(profissao: ProfissaoId): ConteudoGuia | undefined {
+  return GUIAS.find((g) => g.tipo === 'quanto-cobrar' && g.profissao === profissao)
+}
 
 export function guiaPorCaminho(caminho: string): ConteudoGuia | undefined {
   const limpo = caminho.replace(/\/+$/, '')

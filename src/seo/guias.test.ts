@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { MODELOS } from '../domain/templates'
 import { calculadoraPorSlug } from './calculadoras'
-import { caminhoGuia, GUIAS, guiaPorCaminho, linkContaDoGuia, linkGeradorDoGuia } from './guias'
+import { caminhoGuia, GUIAS, guiaDePrecoDaProfissao, guiaPorCaminho, linkContaDoGuia, linkGeradorDoGuia } from './guias'
 import { CAMINHO_GERADOR, headDaPagina, PAGINAS_SEO, sitemapXml } from './paginas'
 
 vi.mock('../lib/firebase', () => ({ db: {} }))
@@ -18,6 +18,11 @@ describe('guias de preço e de como fazer', () => {
       '/quanto-cobrar/instalacao-de-ar-condicionado',
       '/como-fazer/recibo-de-prestacao-de-servico',
       '/como-fazer/orcamento-de-reforma',
+      '/quanto-cobrar/encanador',
+      '/quanto-cobrar/jardinagem',
+      '/quanto-cobrar/gesso-e-drywall-por-m2',
+      '/quanto-cobrar/instalacao-de-cameras',
+      '/quanto-cobrar/ensaio-fotografico',
     ])
     const sitemap = sitemapXml('2026-11-25')
     for (const g of GUIAS) {
@@ -77,6 +82,26 @@ describe('guias de preço e de como fazer', () => {
     const recibo = GUIAS.find((g) => g.slug === 'recibo-de-prestacao-de-servico')!
     expect(recibo.conta).toBe(true)
     expect(linkContaDoGuia(recibo)).toBe('/entrar?modo=criar&utm_source=site&utm_medium=seo&utm_campaign=recibo-de-prestacao-de-servico')
+  })
+
+  it('parte 3 (Q3-SEO3): guias de preço das profissões mais vistas, com link a partir do modelo', () => {
+    const esperado = {
+      encanador: '/quanto-cobrar/encanador',
+      jardinagem: '/quanto-cobrar/jardinagem',
+      gesseiro: '/quanto-cobrar/gesso-e-drywall-por-m2',
+      cftv: '/quanto-cobrar/instalacao-de-cameras',
+      fotografo: '/quanto-cobrar/ensaio-fotografico',
+      pedreiro: '/quanto-cobrar/pedreiro-diaria-ou-m2',
+    } as const
+    for (const [profissao, caminho] of Object.entries(esperado)) {
+      expect(caminhoGuia(guiaDePrecoDaProfissao(profissao as keyof typeof esperado)!)).toBe(caminho)
+    }
+    expect(guiaDePrecoDaProfissao('teatro')).toBeUndefined()
+    // Todo guia novo aponta para o modelo da própria profissão.
+    for (const id of Object.keys(esperado)) {
+      const g = guiaDePrecoDaProfissao(id as keyof typeof esperado)!
+      expect(g.relacionados.some(([, c]) => c.startsWith('/modelo-de-orcamento/')), g.slug).toBe(true)
+    }
   })
 
   it('acha o guia pelo endereço, com ou sem barra no fim', () => {
