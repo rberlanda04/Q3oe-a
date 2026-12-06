@@ -27,6 +27,7 @@ import type {
   RespostaCliente,
 } from '../domain/types'
 import type { Assinatura } from '../domain/plano'
+import { ouvirComRetentativa } from '../domain/retentativa'
 import { db } from '../lib/firebase'
 
 // Escritas no Firestore entram no cache local na hora. Não esperamos a
@@ -518,14 +519,25 @@ export function ouvirTodosChamados(callback: (lista: Chamado[]) => void, erro: A
   return onSnapshot(query(suporteCol, orderBy('atualizadoEm', 'desc')), (snap) => callback(snap.docs.map(paraChamado)), erro)
 }
 
+// Chamado e mensagens se reinscrevem quando o servidor nega a leitura logo depois da
+// criação: o documento já está no cache, mas ainda não chegou ao servidor (Q3-17).
 export function ouvirChamado(id: string, callback: (chamado: Chamado | null) => void, erro: AoErrar = registrarErro): Unsubscribe {
-  return onSnapshot(doc(suporteCol, id), (snap) => callback(snap.exists() ? paraChamado(snap) : null), erro)
+  return ouvirComRetentativa<Chamado | null>(
+    (ok, falha) => onSnapshot(doc(suporteCol, id), (snap) => ok(snap.exists() ? paraChamado(snap) : null), falha),
+    callback,
+    erro,
+  )
 }
 
 export function ouvirMensagens(id: string, callback: (lista: MensagemSuporte[]) => void, erro: AoErrar = registrarErro): Unsubscribe {
-  return onSnapshot(
-    query(mensagensCol(id), orderBy('em')),
-    (snap) => callback(snap.docs.map((d) => ({ ...(d.data() as MensagemSuporte), id: d.id }))),
+  return ouvirComRetentativa<MensagemSuporte[]>(
+    (ok, falha) =>
+      onSnapshot(
+        query(mensagensCol(id), orderBy('em')),
+        (snap) => ok(snap.docs.map((d) => ({ ...(d.data() as MensagemSuporte), id: d.id }))),
+        falha,
+      ),
+    callback,
     erro,
   )
 }

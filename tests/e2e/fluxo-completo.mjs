@@ -209,7 +209,12 @@ try {
     await page.getByRole('button', { name: 'Enviar', exact: true }).click()
     await page.getByText('Segunda mensagem do teste.').waitFor()
     await page.getByRole('button', { name: 'Marcar como resolvido' }).click()
-    await page.getByText('Resolvido').first().waitFor()
+    // exact: sem ele, o próprio botão "Marcar como resolvido" já satisfazia a espera.
+    await page.getByText('Resolvido', { exact: true }).waitFor()
+    await page.getByRole('button', { name: 'Reabrir chamado' }).waitFor()
+    // Q3-17: o chamado recém-criado não pode cair em "não encontrada" quando o servidor alcança o cache.
+    await page.waitForTimeout(3000)
+    if (await page.getByText('Solicitação não encontrada').count()) throw new Error('chamado sumiu da tela')
     await page.screenshot({ path: join(PASTA, 'tela-chamado.png'), fullPage: true })
     await page.getByRole('link', { name: 'Central de ajuda' }).click()
     await page.getByText('Teste automatizado: dúvida sobre o PDF').waitFor()
