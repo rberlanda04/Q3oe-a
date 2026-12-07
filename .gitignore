@@ -44,3 +44,13 @@ campanha/leituras/
 
 # Vídeos e GIFs gerados por scripts/marketing (pesados para o Git)
 campanha/midia/
+
+# segredos (auditoria 06/12/2026)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+segredos/
+client_secret*.json
+*-firebase-adminsdk-*.json
